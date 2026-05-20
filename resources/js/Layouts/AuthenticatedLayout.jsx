@@ -41,22 +41,37 @@ export default function AuthenticatedLayout({ children }) {
 
             {/* SIDEBAR */}
             <div className="sidebar">
-                <div className="logo"><i className="ti ti-shopping-bag"></i> TokoCrud</div>
-                <Link href="/dashboard" className="nav-item active"><i className="ti ti-layout-dashboard"></i> Dashboard</Link>
-                <div className="nav-label">Katalog</div>
-                <div className="nav-item"><i className="ti ti-box"></i> Produk</div>
-                <div className="nav-item"><i className="ti ti-category"></i> Kategori</div>
-                <div className="nav-label">Transaksi</div>
-                <div className="nav-item"><i className="ti ti-receipt"></i> Order</div>
-                <div className="nav-item"><i className="ti ti-users"></i> Pelanggan</div>
-                <div className="nav-label" style={{ marginTop: 'auto' }}>Akun</div>
-                <div className="nav-item"><i className="ti ti-settings"></i> Pengaturan</div>
-                
-                {/* Tombol Logout Fungsi React */}
-                <button onClick={handleLogout} className="nav-item" style={{ background: 'none', border: 'none', width: '100%', textAlgin: 'left' }}>
-                    <i className="ti ti-logout"></i> Keluar
-                </button>
-            </div>
+    <div className="logo"><i className="ti ti-shopping-bag"></i> TokoCrud</div>
+    
+    <Link href="/dashboard" className="nav-item active">
+        <i className="ti ti-layout-dashboard"></i> Dashboard
+    </Link>
+    
+    <div className="nav-label">Katalog</div>
+    <Link href={route('produk.index')} className="nav-item">
+        <i className="ti ti-box"></i> Produk
+    </Link>
+    <Link href="#" className="nav-item">
+        <i className="ti ti-category"></i> Kategori
+    </Link>
+    
+    <div className="nav-label">Transaksi</div>
+    <Link href="#" className="nav-item">
+        <i className="ti ti-receipt"></i> Order
+    </Link>
+    <Link href="#" className="nav-item">
+        <i className="ti ti-users"></i> Pelanggan
+    </Link>
+    
+    <div className="nav-label" style={{ marginTop: 'auto' }}>Akun</div>
+    <Link href="#" className="nav-item">
+        <i className="ti ti-settings"></i> Pengaturan
+    </Link>
+    
+    <button onClick={handleLogout} className="nav-item" style={{ background: 'none', border: 'none', width: '100%', textAlign: 'left' }}>
+        <i className="ti ti-logout"></i> Keluar
+    </button>
+</div>
 
             {/* KONTEN UTAMA */}
             <div className="main">
@@ -69,9 +84,11 @@ export default function AuthenticatedLayout({ children }) {
                         <i className="ti ti-bell" style={{ fontSize: '20px', color: 'var(--color-text-secondary)' }}></i>
                         <div className="avatar">AD</div>
                     </div>
+                    
                 </div>
 
-                {/* Tempat Konten Halaman dimasukkan */}
+                {/* Tempat Konten Halaman dimasukkan */
+                }
                 {children}
             </div>
         </div>

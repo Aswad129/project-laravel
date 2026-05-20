@@ -53,9 +53,9 @@
     </div>
     <div class="stat-card">
         <div class="stat-icon" style="background:#FAEEDA"><i class="ti ti-box" style="color:#854F0B" aria-hidden="true"></i></div>
-        <div class="stat-label">Total Produk</div>
-        <div class="stat-value">342</div>
-        <div class="stat-change" style="color:var(--color-text-secondary)">8 produk baru</div>
+        <div class="stat-label">Total Produk Anda</div>
+        <div class="stat-value">{{ $produks->count() }}</div>
+        <div class="stat-change" style="color:var(--color-text-secondary)">Aktif di etalase</div>
     </div>
     <div class="stat-card">
         <div class="stat-icon" style="background:#E6F1FB"><i class="ti ti-users" style="color:#185FA5" aria-hidden="true"></i></div>
@@ -67,33 +67,21 @@
 
 <div class="grid2">
     <div class="card">
-        <div class="card-title">Produk terlaris</div>
+        <div class="card-title">Daftar Produk Anda</div>
         <div class="bar-wrap">
-            <div class="bar-row">
-                <span class="bar-label">Smartphone XYZ</span>
-                <div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
-                <span class="bar-val">Rp 17,5jt</span>
-            </div>
-            <div class="bar-row">
-                <span class="bar-label">Laptop ABC</span>
-                <div class="bar-bg"><div class="bar-fill" style="width:72%;background:#5DCAA5"></div></div>
-                <span class="bar-val">Rp 12,8jt</span>
-            </div>
-            <div class="bar-row">
-                <span class="bar-label">Blender Portable</span>
-                <div class="bar-bg"><div class="bar-fill" style="width:55%;background:#EF9F27"></div></div>
-                <span class="bar-val">Rp 7,5jt</span>
-            </div>
-            <div class="bar-row">
-                <span class="bar-label">Kaos Premium</span>
-                <div class="bar-bg"><div class="bar-fill" style="width:40%;background:#D4537E"></div></div>
-                <span class="bar-val">Rp 5,1jt</span>
-            </div>
-            <div class="bar-row">
-                <span class="bar-label">Kopi Arabica</span>
-                <div class="bar-bg"><div class="bar-fill" style="width:28%;background:#378ADD"></div></div>
-                <span class="bar-val">Rp 3,2jt</span>
-            </div>
+            @forelse($produks as $produk)
+                <div class="bar-row">
+                    <span class="bar-label" title="{{ $produk->nama }}">{{ $produk->nama }}</span>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: 100%"></div>
+                    </div>
+                    <span class="bar-val">Rp {{ number_format($produk->harga, 0, ',', '.') }}</span>
+                </div>
+            @empty
+                <p style="font-size: 13px; color: var(--color-text-secondary); text-align: center; padding: 1rem 0;">
+                    Belum ada produk. Silakan tambahkan produk pertama Anda!
+                </p>
+            @endforelse
         </div>
     </div>
 
@@ -136,16 +124,6 @@
             <div><div class="order-code">ORD-20260010</div><div class="order-name">Ahmad Fauzi</div></div>
             <span class="badge pending">Pending</span>
             <div class="order-amount">Rp 850.000</div>
-        </div>
-        <div class="order-row">
-            <div><div class="order-code">ORD-20260009</div><div class="order-name">Dewi Lestari</div></div>
-            <span class="badge delivered">Delivered</span>
-            <div class="order-amount">Rp 175.000</div>
-        </div>
-        <div class="order-row">
-            <div><div class="order-code">ORD-20260008</div><div class="order-name">Rizky Pratama</div></div>
-            <span class="badge cancelled">Cancelled</span>
-            <div class="order-amount">Rp 250.000</div>
         </div>
     </div>
 </div>
